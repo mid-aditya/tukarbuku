@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { conditionLabels, conditionValues, sortLabels, type Condition, type SortOption } from '$lib/data/books';
 import { listBooks, listCities } from '$lib/server/books';
+import { logError } from '$lib/server/logger';
 
 const PAGE_SIZE = 9;
 
@@ -52,7 +53,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			conditionOptions: Object.values(conditionLabels)
 		};
 	} catch (err) {
-		console.error('[koleksi] gagal memuat buku dari database:', err);
+		logError('koleksi', 'gagal memuat buku dari database', err);
 		return {
 			books: [],
 			total: 0,

@@ -4,6 +4,7 @@ import { getDb } from '$lib/server/db';
 import { books } from '$lib/server/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { bookInputSchema, type ListingFormErrors } from '$lib/validation/book';
+import { logError } from '$lib/server/logger';
 
 function parseListingForm(data: FormData) {
 	const priceRaw = String(data.get('price') ?? '').replace(/\D/g, '');
@@ -36,7 +37,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 			.where(and(eq(books.id, params.id), eq(books.ownerId, session.user.id)))
 			.limit(1);
 	} catch (err) {
-		console.error('[edit listing] gagal memuat buku:', err);
+		logError('edit-listing', 'gagal memuat buku', err);
 		throw error(503, 'Database sedang tidak tersedia. Coba lagi sebentar lagi.');
 	}
 

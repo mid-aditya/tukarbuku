@@ -1,5 +1,6 @@
 import type { RequestHandler } from './$types';
 import { listBooks } from '$lib/server/books';
+import { logError } from '$lib/server/logger';
 
 const STATIC_PATHS = ['/', '/koleksi', '/cara-kerja'];
 const MAX_SITEMAP_PAGES = 10;
@@ -30,7 +31,7 @@ export const GET: RequestHandler = async ({ url }) => {
 		}
 	} catch (err) {
 		// Sitemap should still render with static URLs when the DB is down.
-		console.error('[sitemap] gagal memuat listing buku:', err);
+		logError('sitemap', 'gagal memuat listing buku', err);
 	}
 
 	const xml = [

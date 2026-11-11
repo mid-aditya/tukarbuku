@@ -2,6 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { getBookById, listBooks } from '$lib/server/books';
 import { findOrCreateConversation } from '$lib/server/conversations';
+import { logError } from '$lib/server/logger';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const session = await locals.auth();
@@ -9,7 +10,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	try {
 		book = await getBookById(params.id);
 	} catch (err) {
-		console.error('[buku] gagal memuat detail buku:', err);
+		logError('buku', 'gagal memuat detail buku', err);
 		throw error(503, 'Database sedang tidak tersedia. Coba lagi sebentar lagi.');
 	}
 

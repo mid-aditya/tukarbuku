@@ -1,6 +1,7 @@
 import { error, redirect, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { rateLimit } from '$lib/server/rate-limit';
+import { logError } from '$lib/server/logger';
 import { listTransactionsForUser, transitionTransaction, TransactionError } from '$lib/server/transactions';
 import { transactionActionSchema } from '$lib/validation/transaction';
 
@@ -11,7 +12,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	try {
 		return { transactions: await listTransactionsForUser(session.user.id) };
 	} catch (err) {
-		console.error('[transaksi] gagal memuat daftar:', err);
+		logError('transaksi', 'gagal memuat daftar', err);
 		throw error(503, 'Database sedang tidak tersedia. Coba lagi sebentar lagi.');
 	}
 };
