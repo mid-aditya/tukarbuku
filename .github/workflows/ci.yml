@@ -69,9 +69,11 @@ jobs:
           koleksi=$(code /koleksi)
           dashboard=$(code /dashboard)
           conversations=$(code /api/conversations)
+          health=$(code /health)
           kill $server_pid
-          echo "GET / -> $home, GET /koleksi -> $koleksi, GET /dashboard -> $dashboard, GET /api/conversations -> $conversations"
+          echo "GET / -> $home, GET /koleksi -> $koleksi, GET /dashboard -> $dashboard, GET /api/conversations -> $conversations, GET /health -> $health"
           [ "$home" = 200 ] || { echo 'Halaman utama harus 200'; exit 1; }
           [ "$koleksi" = 200 ] || { echo 'Koleksi harus 200'; exit 1; }
           [ "$dashboard" = 303 ] || { echo 'Dashboard harus 303 ke login'; exit 1; }
           [ "$conversations" = 401 ] || { echo 'API conversations harus 401 anonim'; exit 1; }
+          [ "$health" = 200 ] || { echo 'Health harus 200 saat DB hidup'; exit 1; }
