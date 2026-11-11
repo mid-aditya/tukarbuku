@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tukarbuku
+          POSTGRES_PASSWORD: tukarbuku
+          POSTGRES_DB: tukarbuku_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://tukarbuku:tukarbuku@localhost:5432/tukarbuku_test
+      # Secret dummy hanya untuk smoke test anonim; produksi pakai secret manager.
+      AUTH_SECRET: ci-smoke-secret-0123456789abcdef0123456789abcdef
+      ORIGIN: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Apply database migrations
+        run: npm run db:migrate
+
+      - name: Type-check (svelte-check)
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Dependency audit
+        # Gate di critical: satu advisory high tersisa (zod) menunggu upgrade
+        # major zod 4; kerjakan upgrade itu lalu naikkan gate ke --audit-level=high.
+        run: npm audit --omit=dev --audit-level=critical
+
+      - name: Smoke test anonymous routes
+        run: |
+          node server.js &
+          server_pid=$!
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          code() { curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000$1"; }
+          home=$(code /)
+          koleksi=$(code /koleksi)
+          dashboard=$(code /dashboard)
+          conversations=$(code /api/conversations)
+          kill $server_pid
+          echo "GET / -> $home, GET /koleksi -> $koleksi, GET /dashboard -> $dashboard, GET /api/conversations -> $conversations"
+          [ "$home" = 200 ] || { echo 'Halaman utama harus 200'; exit 1; }
+          [ "$koleksi" = 200 ] || { echo 'Koleksi harus 200'; exit 1; }
+          [ "$dashboard" = 303 ] || { echo 'Dashboard harus 303 ke login'; exit 1; }
+          [ "$conversations" = 401 ] || { echo 'API conversations harus 401 anonim'; exit 1; }

@@ -1,5 +1,7 @@
 # Tukarbuku
 
+[![CI](https://github.com/mid-aditya/tukarbuku/actions/workflows/ci.yml/badge.svg)](https://github.com/mid-aditya/tukarbuku/actions/workflows/ci.yml)
+
 Platform ringan untuk jual-beli dan barter buku bekas berbasis SvelteKit.
 
 ## Stack
