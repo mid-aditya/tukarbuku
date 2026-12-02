@@ -19,12 +19,12 @@
 <main class="mx-auto max-w-7xl px-4 py-8">
 	<div class="flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+			<p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-primary">
 				<Heart class="size-4" /> Koleksi pribadi
 			</p>
-			<h1 class="mt-1 text-3xl font-bold tracking-tight md:text-4xl">Favorit</h1>
+			<h1 class="mt-1 font-display text-3xl font-semibold tracking-tight md:text-4xl">Favorit</h1>
 		</div>
-		<p class="rounded-full bg-secondary px-3 py-1 text-sm font-bold">{data.books.length} buku</p>
+		<p class="rounded-full bg-muted px-3 py-1 text-sm font-medium text-muted-foreground">{data.books.length} buku</p>
 	</div>
 
 	{#if !data.dbAvailable}
@@ -35,7 +35,7 @@
 
 	{#if data.books.length}
 		<p class="mt-4 text-sm text-muted-foreground">Klik ikon hati untuk menghapus buku dari daftar favorit.</p>
-		<div class="mt-4 grid grid-cols-2 gap-5 lg:grid-cols-3">
+		<div class="mt-4 grid grid-cols-2 gap-5 lg:grid-cols-4">
 			{#each data.books as book (book.id)}
 				<BookCard {book} {formatPrice} />
 			{/each}
@@ -43,7 +43,7 @@
 	{:else if data.dbAvailable}
 		<Card class="mt-6 p-10 text-center">
 			<Heart class="mx-auto size-10 text-muted-foreground" />
-			<h2 class="mt-3 font-bold">Belum ada buku favorit</h2>
+			<h2 class="mt-3 font-display text-lg font-semibold">Belum ada buku favorit</h2>
 			<p class="mt-1 text-sm text-muted-foreground">
 				Simpan buku yang menarik dengan ikon hati, lalu temukan semuanya di sini.
 			</p>
