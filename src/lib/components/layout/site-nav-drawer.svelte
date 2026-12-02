@@ -85,16 +85,16 @@
 		aria-label="Menu navigasi"
 		class="fixed inset-y-0 left-0 z-50 flex w-full max-w-md flex-col bg-background shadow-xl"
 	>
-		<div class="flex items-center justify-between bg-muted px-4 py-4">
-			<span class="text-lg font-bold">Menu</span>
+		<div class="flex items-center justify-between border-b border-border px-4 py-4">
+			<span class="font-display text-lg font-semibold">Menu</span>
 			<button
 				bind:this={closeButton}
 				type="button"
-				class="grid size-11 place-items-center bg-primary text-primary-foreground"
+				class="grid size-10 place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
 				aria-label="Tutup menu"
 				onclick={close}
 			>
-				<X class="size-6" strokeWidth={2.5} />
+				<X class="size-5" strokeWidth={2} />
 			</button>
 		</div>
 
@@ -115,7 +115,7 @@
 			</ul>
 
 			<div class="border-t border-border px-4 py-3">
-				<p class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Kategori</p>
+				<p class="mb-2 text-xs font-medium tracking-wide text-muted-foreground">Kategori</p>
 				<ul class="divide-y divide-border">
 					{#each categories as cat}
 						<li>
@@ -153,7 +153,7 @@
 			</ul>
 
 			<div class="border-t border-border p-4">
-				<p class="mb-2 text-xs font-semibold uppercase text-muted-foreground">Cepat</p>
+				<p class="mb-2 text-xs font-medium tracking-wide text-muted-foreground">Cepat</p>
 				<div class="flex flex-col gap-2">
 					<button type="button" class="flex items-center gap-2 py-2 font-medium" onclick={() => nav('/koleksi?type=JUAL')}>
 						<Banknote class="size-4" /> Beli buku
