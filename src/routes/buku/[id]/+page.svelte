@@ -53,14 +53,14 @@
 
 		<section>
 			<div class="flex items-center justify-between">
-				<Badge variant={data.book.listingType === 'JUAL' ? 'jual' : 'barter'}>{data.book.listingType === 'JUAL' ? 'DIJUAL' : 'BARTER'}</Badge>
+				<Badge variant={data.book.listingType === 'JUAL' ? 'jual' : 'barter'}>{data.book.listingType === 'JUAL' ? 'Dijual' : 'Barter'}</Badge>
 				<Button variant="link" size="sm" onclick={() => (saved = !saved)}>{saved ? 'Tersimpan' : 'Simpan buku'}</Button>
 			</div>
-			<h1 class="mt-4 text-4xl font-bold tracking-tight md:text-5xl">{data.book.title}</h1>
+			<h1 class="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">{data.book.title}</h1>
 			<p class="mt-1 text-muted-foreground">{data.book.author}</p>
 
 			<div class="mt-6 flex flex-col gap-1 border-y py-4">
-				<span class="text-xs font-bold uppercase tracking-widest text-muted-foreground">{data.book.listingType === 'JUAL' ? 'Harga' : 'Dicari sebagai pengganti'}</span>
+				<span class="text-xs font-medium tracking-wide text-muted-foreground">{data.book.listingType === 'JUAL' ? 'Harga' : 'Dicari sebagai pengganti'}</span>
 				<strong class="text-2xl text-primary">{price}</strong>
 			</div>
 
@@ -72,7 +72,7 @@
 			</dl>
 
 			<Card class="mt-4 bg-muted/50 p-5">
-				<h2 class="font-semibold">Deskripsi dari pemilik</h2>
+				<h2 class="text-xl font-display font-semibold">Deskripsi dari pemilik</h2>
 				<p class="mt-1 whitespace-pre-line text-sm text-muted-foreground">{data.book.description}</p>
 			</Card>
 
@@ -80,7 +80,7 @@
 				<Avatar name={data.book.seller} />
 				<div class="min-w-0 flex-1">
 					<p class="text-xs text-muted-foreground">Pemilik buku</p>
-					<p class="truncate text-sm font-bold">{data.book.seller}</p>
+					<p class="truncate text-sm font-semibold">{data.book.seller}</p>
 					<p class="text-xs text-muted-foreground">{data.book.city}</p>
 				</div>
 				<Button href={`/login?redirectTo=/buku/${data.book.id}`} variant="outline" size="sm">Lihat profil</Button>
@@ -102,7 +102,7 @@
 	</div>
 
 	<Card class="mt-12 grid gap-6 bg-muted/50 p-6 md:grid-cols-[240px_1fr]">
-		<div><p class="text-xs font-bold uppercase tracking-widest text-primary">Panduan transaksi</p><h2 class="text-xl font-bold">Periksa sebelum sepakat.</h2></div>
+		<div><p class="text-xs font-medium tracking-wide text-primary">Panduan transaksi</p><h2 class="mt-1 font-display text-xl font-semibold">Periksa sebelum sepakat.</h2></div>
 		<ul class="grid gap-4 text-sm md:grid-cols-3">
 			<li><p class="font-semibold">Bertemu di tempat umum.</p><p class="text-muted-foreground">Pilih lokasi ramai dan waktu yang aman.</p></li>
 			<li><p class="font-semibold">Periksa kondisi buku.</p><p class="text-muted-foreground">Pastikan sesuai foto dan deskripsi.</p></li>
@@ -113,10 +113,10 @@
 	{#if data.related.length}
 		<section class="mt-12" aria-label="Buku lain di kota yang sama">
 			<div class="mb-4 flex items-end justify-between">
-				<h2 class="text-xl font-bold tracking-tight md:text-2xl">Buku lain di {data.book.city}</h2>
-				<a href={`/koleksi?kota=${encodeURIComponent(data.book.city)}`} class="text-sm font-semibold text-primary hover:underline">Lihat semua</a>
+				<h2 class="font-display text-xl font-semibold tracking-tight md:text-2xl">Buku lain di {data.book.city}</h2>
+				<a href={`/koleksi?kota=${encodeURIComponent(data.book.city)}`} class="text-sm font-medium text-primary hover:underline">Lihat semua</a>
 			</div>
-			<div class="grid grid-cols-2 gap-5 lg:grid-cols-3">
+			<div class="grid grid-cols-2 gap-5 lg:grid-cols-4">
 				{#each data.related as book (book.id)}
 					<BookCard {book} {formatPrice} />
 				{/each}
