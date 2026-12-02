@@ -97,16 +97,16 @@
 <main class="mx-auto max-w-7xl px-4 py-8">
 	<div class="flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+			<p class="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-primary">
 				<LibraryBig class="size-4" /> Koleksi komunitas
 			</p>
-			<h1 class="mt-1 text-3xl font-bold tracking-tight md:text-4xl">Jelajahi buku</h1>
+			<h1 class="mt-1 font-display text-3xl font-semibold tracking-tight md:text-4xl">Jelajahi buku</h1>
 		</div>
-		<p class="rounded-full bg-secondary px-3 py-1 text-sm font-bold">{data.total} hasil</p>
+		<p class="rounded-full bg-muted px-3 py-1 text-sm font-medium text-muted-foreground">{data.total} hasil</p>
 	</div>
 
 	<!-- Toolbar -->
-	<div class="mt-6 flex flex-col gap-3 rounded-sm border bg-card p-3 md:flex-row md:items-center">
+	<div class="mt-6 flex flex-col gap-3 rounded-2xl border bg-card p-3 md:flex-row md:items-center">
 		<form
 			class="relative flex-1"
 			role="search"
@@ -123,7 +123,7 @@
 				type="search"
 				placeholder="Cari judul atau penulis…"
 				aria-label="Cari buku"
-				class="rounded-sm pl-9"
+				class="rounded-xl pl-9"
 			/>
 		</form>
 		<div class="flex flex-wrap items-center gap-2">
@@ -133,7 +133,7 @@
 						type="button"
 						onclick={() => apply({ type: t.v })}
 						aria-pressed={current.type === t.v}
-						class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-bold {current.type === t.v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
+						class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium {current.type === t.v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}"
 					>
 						<t.icon class="size-3.5" />{t.label}
 					</button>
@@ -146,7 +146,7 @@
 					...(data.conditionOptions ?? []).map((c) => ({ label: c, value: c }))
 				]}
 				onSelect={(v) => apply({ condition: v as Filters['condition'] })}
-				class="inline-flex h-9 items-center gap-1.5 rounded-xl border bg-background px-3 text-sm font-bold hover:bg-muted"
+				class="inline-flex h-9 items-center gap-1.5 rounded-xl border bg-background px-3 text-sm font-medium hover:bg-muted"
 			>
 				{#snippet trigger()}
 					<SlidersHorizontal class="size-4 text-muted-foreground" />
@@ -158,7 +158,7 @@
 			<DropdownMenu
 				items={[{ label: 'Semua kota', value: '' }, ...data.cities.map((c) => ({ label: c, value: c }))]}
 				onSelect={(v) => apply({ city: v })}
-				class="inline-flex h-9 items-center gap-1.5 rounded-xl border bg-background px-3 text-sm font-bold hover:bg-muted"
+				class="inline-flex h-9 items-center gap-1.5 rounded-xl border bg-background px-3 text-sm font-medium hover:bg-muted"
 			>
 				{#snippet trigger()}
 					{current.city || 'Semua kota'}
@@ -169,7 +169,7 @@
 			<DropdownMenu
 				items={Object.entries(sortLabels).map(([value, label]) => ({ label, value }))}
 				onSelect={(v) => apply({ sort: v as SortOption })}
-				class="inline-flex h-9 items-center gap-1.5 rounded-xl border bg-background px-3 text-sm font-bold hover:bg-muted"
+				class="inline-flex h-9 items-center gap-1.5 rounded-xl border bg-background px-3 text-sm font-medium hover:bg-muted"
 			>
 				{#snippet trigger()}
 					<ArrowDownWideNarrow class="size-4 text-muted-foreground" />
@@ -179,7 +179,7 @@
 			</DropdownMenu>
 
 			{#if activeCount > 0 || current.q}
-				<Button variant="ghost" size="sm" onclick={resetFilters} class="rounded-xl font-bold">
+				<Button variant="ghost" size="sm" onclick={resetFilters} class="rounded-xl font-medium">
 					<RotateCcw class="size-3.5" /> Reset ({activeCount + Number(current.q !== '')})
 				</Button>
 			{/if}
@@ -195,14 +195,14 @@
 
 	<!-- Grid -->
 	{#if hasResults}
-		<div class="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-3">
+		<div class="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-4">
 			{#each data.books as book (book.id)}
 				<BookCard {book} {formatPrice} />
 			{/each}
 		</div>
 	{:else}
 		<Card class="mt-6 p-10 text-center">
-			<h3 class="font-bold">Tidak ada buku yang cocok</h3>
+			<h3 class="font-display text-lg font-semibold">Tidak ada buku yang cocok</h3>
 			<p class="mt-1 text-sm text-muted-foreground">
 				{#if !data.dbAvailable}
 					Koleksi belum bisa dimuat dari database.
