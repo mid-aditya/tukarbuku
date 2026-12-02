@@ -18,8 +18,8 @@
 
 <div class="mx-auto grid max-w-6xl place-items-center px-4 py-12 md:py-20">
 	<Card class="w-full max-w-xl p-6 md:p-10">
-		<p class="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Akun</p>
-		<h1 class="text-3xl font-bold tracking-tight md:text-4xl">Lengkapi profil pembaca</h1>
+		<p class="mb-2 text-xs font-medium tracking-wide text-primary">Akun</p>
+		<h1 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Lengkapi profil pembaca</h1>
 		<p class="mt-2 text-sm text-muted-foreground">Nama dan kota ditampilkan di listing buku-mu agar pembeli bisa menentukan lokasi COD.</p>
 
 		<form
@@ -49,7 +49,7 @@
 			</div>
 
 			{#if form?.error}
-				<p class="rounded-md border-l-4 border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{form.error}</p>
+				<p class="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{form.error}</p>
 			{/if}
 
 			<div class="pt-2">
