@@ -56,10 +56,10 @@
 
 <div class="mx-auto max-w-6xl px-4 py-10">
 	<nav aria-label="Kembali" class="mb-3">
-		<a href="/dashboard" class="text-sm font-semibold text-primary hover:underline">← Kembali ke dashboard</a>
+		<a href="/dashboard" class="text-sm font-medium text-primary hover:underline">← Kembali ke dashboard</a>
 	</nav>
-	<p class="mb-1 text-xs font-bold uppercase tracking-widest text-primary">Kesepakatan</p>
-	<h1 class="text-3xl font-bold tracking-tight">Transaksi</h1>
+	<p class="mb-1 text-xs font-medium tracking-wide text-primary">Kesepakatan</p>
+	<h1 class="font-display text-3xl font-semibold tracking-tight">Transaksi</h1>
 
 	{#if form?.message}
 		<Card class="mt-4 border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive" role="alert">{form.message}</Card>
@@ -67,7 +67,7 @@
 
 	{#if !data.transactions.length}
 		<Card class="mt-6 p-12 text-center">
-			<h2 class="text-lg font-bold">Belum ada transaksi</h2>
+			<h2 class="font-display text-lg font-semibold">Belum ada transaksi</h2>
 			<p class="mt-1 text-sm text-muted-foreground">Sepakati pembelian atau barter lewat chat, lalu ajukan dari sana — transaksinya muncul di sini.</p>
 			<Button href="/dashboard/pesanku" class="mt-4" variant="outline">Buka pesan</Button>
 		</Card>
@@ -76,12 +76,12 @@
 			{#each data.transactions as tx (tx.id)}
 				{@const actions = availableActions(tx)}
 				<div class="flex flex-wrap items-center gap-4 p-4">
-					<img src={tx.bookCover} alt={`Sampul ${tx.bookTitle}`} loading="lazy" decoding="async" class="h-20 w-14 rounded-sm border object-cover" />
+					<img src={tx.bookCover} alt={`Sampul ${tx.bookTitle}`} loading="lazy" decoding="async" class="h-20 w-14 rounded border object-cover" />
 					<div class="min-w-0 flex-1">
 						<div class="flex flex-wrap items-center gap-2">
-							<a href={`/buku/${tx.bookId}`} class="truncate text-sm font-bold hover:underline">{tx.bookTitle}</a>
-							<Badge variant={tx.type === 'JUAL' ? 'jual' : 'barter'} class="text-[10px] font-bold uppercase">{tx.type === 'JUAL' ? 'Dijual' : 'Barter'}</Badge>
-							<Badge variant={tx.status === 'selesai' ? 'success' : tx.status === 'batal' ? 'outline' : 'warning'} class="text-[10px] font-bold uppercase">{statusLabels[tx.status] ?? tx.status}</Badge>
+							<a href={`/buku/${tx.bookId}`} class="truncate text-sm font-semibold hover:underline">{tx.bookTitle}</a>
+							<Badge variant={tx.type === 'JUAL' ? 'jual' : 'barter'} class="text-[10px] font-semibold">{tx.type === 'JUAL' ? 'Dijual' : 'Barter'}</Badge>
+							<Badge variant={tx.status === 'selesai' ? 'success' : tx.status === 'batal' ? 'outline' : 'warning'} class="text-[10px] font-semibold">{statusLabels[tx.status] ?? tx.status}</Badge>
 						</div>
 						<p class="mt-1 text-xs text-muted-foreground">
 							{#if tx.role === 'buyer'}

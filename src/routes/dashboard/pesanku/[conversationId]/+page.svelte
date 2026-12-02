@@ -280,7 +280,7 @@
 		<Button href="/dashboard/pesanku" variant="ghost" size="sm" aria-label="Kembali ke daftar pesan">←</Button>
 		<div class="min-w-0">
 			{#if conversation}
-				<p class="truncate text-sm font-bold">{conversation.otherUserName ?? 'Percakapan'}{#if conversation.bookTitle}<span class="font-normal text-muted-foreground"> · {conversation.bookTitle}</span>{/if}</p>
+				<p class="truncate text-sm font-semibold">{conversation.otherUserName ?? 'Percakapan'}{#if conversation.bookTitle}<span class="font-normal text-muted-foreground"> · {conversation.bookTitle}</span>{/if}</p>
 			{:else}
 				<p class="text-sm text-muted-foreground">Memuat…</p>
 			{/if}
@@ -299,14 +299,14 @@
 	{#if conversation?.bookId && bookStatus === 'tersedia'}
 		<Card class="mt-4 flex flex-wrap items-center gap-3 border-primary/40 bg-primary/5 p-4">
 			<div class="min-w-0 flex-1">
-				<p class="text-sm font-bold">Sudah sepakat dengan {conversation.otherUserName ?? 'dia'}?</p>
+				<p class="text-sm font-semibold">Sudah sepakat dengan {conversation.otherUserName ?? 'dia'}?</p>
 				<p class="mt-0.5 text-xs text-muted-foreground">Mengajukan kesepakatan mengunci listing ini (status: Sedang diproses) dan membuatnya muncul di dashboard → Transaksi.</p>
 			</div>
 			<Button onclick={() => proposeDeal()} disabled={proposing}>{proposing ? 'Mengajukan…' : 'Ajukan kesepakatan'}</Button>
 		</Card>
 	{:else if conversation?.bookId && bookStatus === 'proses'}
 		<Card class="mt-4 border-primary/40 bg-primary/5 p-4 text-sm" role="status">
-			<p class="font-bold">Kesepakatan sedang berjalan.</p>
+			<p class="font-semibold">Kesepakatan sedang berjalan.</p>
 			<p class="mt-0.5 text-xs text-muted-foreground">Listing terkunci sampai transaksinya selesai atau dibatalkan — lacak dan tandai statusnya di <a href="/dashboard/transaksi" class="font-semibold text-primary hover:underline">dashboard → Transaksi</a>.</p>
 		</Card>
 	{:else if dealError}
@@ -327,7 +327,7 @@
 					<div class="my-2 flex justify-center"><span class="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">{formatDate(group.date)}</span></div>
 					{#each group.messages as msg (msg.id)}
 						<div class="flex" class:justify-end={msg.senderId === currentUserId}>
-							<div class="max-w-[78%] rounded-xl border px-3 py-2" class:bg-primary={msg.senderId === currentUserId} class:text-primary-foreground={msg.senderId === currentUserId} class:bg-background={msg.senderId !== currentUserId}>
+							<div class="max-w-[78%] rounded-2xl border px-3 py-2" class:bg-primary={msg.senderId === currentUserId} class:text-primary-foreground={msg.senderId === currentUserId} class:bg-background={msg.senderId !== currentUserId}>
 								<p class="m-0 text-sm whitespace-pre-wrap break-words">{msg.content}</p>
 								<time class="text-[10px] opacity-70">{formatTime(msg.sentAt)}{#if msg.senderId === currentUserId}{msg.readAt ? ' ✓✓' : ' ✓'}{/if}</time>
 							</div>

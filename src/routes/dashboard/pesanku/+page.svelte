@@ -38,8 +38,8 @@
 
 <div class="mx-auto max-w-6xl px-4 py-10">
 	<div class="mx-auto max-w-2xl">
-		<p class="mb-1 text-xs font-bold uppercase tracking-widest text-primary">Percakapan</p>
-		<h1 class="text-3xl font-bold tracking-tight">Pesan</h1>
+		<p class="mb-1 text-xs font-medium tracking-wide text-primary">Percakapan</p>
+		<h1 class="font-display text-3xl font-semibold tracking-tight">Pesan</h1>
 
 		{#if loading}
 			<Card class="mt-6 p-12 text-center text-sm text-muted-foreground"><p>Memuat percakapan…</p></Card>
@@ -47,7 +47,7 @@
 			<Card class="mt-6 p-12 text-center text-sm text-destructive"><p>{error}</p></Card>
 		{:else if !conversations.length}
 			<Card class="mt-6 p-12 text-center">
-				<h2 class="text-lg font-bold">Belum ada percakapan</h2>
+				<h2 class="font-display text-lg font-semibold">Belum ada percakapan</h2>
 				<p class="mt-1 text-sm text-muted-foreground">Mulai chat dari halaman detail buku untuk menghubungi penjual atau pembeli.</p>
 				<Button href="/koleksi" class="mt-4">Telusuri koleksi</Button>
 			</Card>
@@ -58,11 +58,11 @@
 						<Avatar name={conv.otherUserName ?? '?'} />
 						<div class="flex min-w-0 flex-1 items-center justify-between gap-3">
 							<div class="min-w-0">
-								<p class="truncate text-sm font-bold" class:text-primary={conv.unreadCount > 0}>{conv.otherUserName ?? 'Tanpa nama'}</p>
+								<p class="truncate text-sm font-semibold" class:text-primary={conv.unreadCount > 0}>{conv.otherUserName ?? 'Tanpa nama'}</p>
 								{#if conv.bookTitle}<p class="truncate text-xs text-muted-foreground">{conv.bookTitle}</p>{/if}
 							</div>
 							{#if conv.unreadCount > 0}
-								<Badge class="shrink-0 rounded-full px-2 text-[11px] font-bold" aria-label={`${conv.unreadCount} pesan belum dibaca`}>{conv.unreadCount}</Badge>
+								<Badge class="shrink-0 rounded-full px-2 text-[11px] font-semibold" aria-label={`${conv.unreadCount} pesan belum dibaca`}>{conv.unreadCount}</Badge>
 							{/if}
 							<time class="shrink-0 text-xs text-muted-foreground">{new Date(conv.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</time>
 						</div>
