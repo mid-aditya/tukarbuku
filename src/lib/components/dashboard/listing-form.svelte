@@ -61,12 +61,12 @@
 		<legend class="mb-2 text-sm font-medium">Tipe listing</legend>
 		{#each [{ value: 'JUAL' as const, label: 'Dijual', desc: 'Pembeli membayar harga yang kamu tentukan.' }, { value: 'BARTER' as const, label: 'Barter', desc: 'Kamu menukar dengan buku lain yang kamu inginkan.' }] as type}
 			<label
-				class="cursor-pointer rounded-lg border p-4 transition-colors"
+				class="cursor-pointer rounded-xl border p-4 transition-colors"
 				class:border-primary={listingType === type.value}
 				class:bg-muted={listingType === type.value}
 			>
 				<input type="radio" name="listingType" value={type.value} bind:group={listingType} class="sr-only" />
-				<span class="block text-sm font-bold">{type.label}</span>
+				<span class="block text-sm font-semibold">{type.label}</span>
 				<span class="block text-xs text-muted-foreground">{type.desc}</span>
 			</label>
 		{/each}
@@ -128,7 +128,7 @@
 			<img
 				src={coverUrl}
 				alt="Pratinjau sampul buku"
-				class="h-36 w-24 rounded-sm border object-cover"
+				class="h-36 w-24 rounded border object-cover"
 				loading="lazy"
 				decoding="async"
 			/>
@@ -138,8 +138,8 @@
 	{#if listingType === 'JUAL'}
 		<div class="grid gap-2">
 			<Label for="price">Harga *</Label>
-			<div class="flex items-center overflow-hidden rounded-md border" class:border-destructive={!!fieldError('price')}>
-				<span class="flex h-9 items-center border-r bg-muted px-3 text-sm font-bold text-muted-foreground">Rp</span>
+			<div class="flex items-center overflow-hidden rounded-xl border" class:border-destructive={!!fieldError('price')}>
+				<span class="flex h-9 items-center border-r bg-muted px-3 text-sm font-semibold text-muted-foreground">Rp</span>
 				<Input id="price" name="price" type="number" min="0" max="100000000" step="1000" placeholder="65000" value={initial.price} class="rounded-none border-0 shadow-none" />
 			</div>
 			{#if fieldError('price')}<p class="text-xs font-semibold text-destructive">{fieldError('price')}</p>{/if}
@@ -153,7 +153,7 @@
 	{/if}
 
 	{#if form?.error}
-		<p class="rounded-md border-l-4 border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{form.error}</p>
+		<p class="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{form.error}</p>
 	{/if}
 
 	<div class="flex items-center justify-end gap-2 pt-2">

@@ -23,15 +23,15 @@
 <main class="mx-auto max-w-6xl px-4 py-10">
 	<div class="mx-auto max-w-2xl">
 		<nav aria-label="Kembali" class="mb-3">
-			<a href="/dashboard" class="text-sm font-semibold text-primary hover:underline">← Kembali ke dashboard</a>
+			<a href="/dashboard" class="text-sm font-medium text-primary hover:underline">← Kembali ke dashboard</a>
 		</nav>
-		<h1 class="text-3xl font-bold tracking-tight md:text-4xl">Ubah listing</h1>
+		<h1 class="font-display text-3xl font-semibold tracking-tight md:text-4xl">Ubah listing</h1>
 		<div class="mt-3 flex flex-wrap items-center gap-2">
 			<span class="text-sm text-muted-foreground">{book.title}</span>
-			<Badge variant={book.listingType === 'JUAL' ? 'jual' : 'barter'} class="text-[10px] font-bold uppercase">
+			<Badge variant={book.listingType === 'JUAL' ? 'jual' : 'barter'} class="text-[10px] font-semibold">
 				{book.listingType === 'JUAL' ? 'Dijual' : 'Barter'}
 			</Badge>
-			<Badge variant="secondary" class="text-[10px] font-bold uppercase">{book.status}</Badge>
+			<Badge variant="secondary" class="text-[10px] font-semibold">{book.status}</Badge>
 		</div>
 
 		<Card class="mt-8 p-6 md:p-8">
@@ -54,10 +54,10 @@
 		</Card>
 
 		<Card class="mt-4 border-destructive/40 bg-destructive/5 p-4 md:p-6">
-			<p class="text-sm font-bold text-destructive">Zona bahaya</p>
+			<p class="text-sm font-semibold text-destructive">Zona bahaya</p>
 			<p class="mt-1 text-xs text-muted-foreground">Menghapus listing menghilangkannya dari katalog secara permanen.</p>
 			{#if form?.deleteError}
-				<p class="mt-3 rounded-md border-l-4 border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{form.deleteError}</p>
+				<p class="mt-3 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">{form.deleteError}</p>
 			{/if}
 			<form
 				method="POST"

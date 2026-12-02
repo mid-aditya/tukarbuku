@@ -22,8 +22,8 @@
 <div class="mx-auto max-w-6xl px-4 py-10">
 	<div class="flex flex-wrap items-end justify-between gap-4">
 		<div>
-			<p class="mb-1 text-xs font-bold uppercase tracking-widest text-primary">Dashboard</p>
-			<h1 class="text-3xl font-bold tracking-tight md:text-5xl">
+			<p class="mb-1 text-xs font-medium tracking-wide text-primary">Dashboard</p>
+			<h1 class="font-display text-3xl font-semibold tracking-tight md:text-5xl">
 				Selamat datang, {data.session?.user?.name?.split(' ')[0] ?? 'Pembaca'}
 			</h1>
 			<p class="mt-2 text-sm text-muted-foreground">
@@ -43,7 +43,7 @@
 	<div class="mt-8 grid gap-4 md:grid-cols-3">
 		<Card class="p-6">
 			<p class="text-sm text-muted-foreground">Listing aktif</p>
-			<p class="mt-1 text-3xl font-bold">{data.summary.activeListings}</p>
+			<p class="mt-1 font-display text-3xl font-semibold">{data.summary.activeListings}</p>
 			<p class="text-xs text-muted-foreground">
 				{data.summary.activeListings ? 'Tayang di katalog' : 'Belum ada buku'}
 			</p>
@@ -51,7 +51,7 @@
 		<a href="/dashboard/transaksi" class="block">
 			<Card class="p-6 transition-colors hover:bg-muted/50">
 				<p class="text-sm text-muted-foreground">Penawaran masuk</p>
-				<p class="mt-1 text-3xl font-bold">{data.summary.pendingOffers}</p>
+				<p class="mt-1 font-display text-3xl font-semibold">{data.summary.pendingOffers}</p>
 				<p class="text-xs text-muted-foreground">
 					{data.summary.pendingOffers ? 'Menunggu jawabanmu' : 'Tidak ada yang menunggu'}
 				</p>
@@ -59,7 +59,7 @@
 		</a>
 		<Card class="p-6">
 			<p class="text-sm text-muted-foreground">Pesan belum dibaca</p>
-			<p class="mt-1 text-3xl font-bold">{data.summary.unreadMessages}</p>
+			<p class="mt-1 font-display text-3xl font-semibold">{data.summary.unreadMessages}</p>
 			<p class="text-xs text-muted-foreground">
 				{data.summary.unreadMessages ? 'Balas dari halaman pesan' : 'Semua sudah dibaca'}
 			</p>
@@ -70,8 +70,8 @@
 		<Card class="p-6">
 			<div class="mb-4 flex items-center justify-between">
 				<div>
-					<p class="text-xs font-bold uppercase tracking-widest text-primary">Buku saya</p>
-					<h2 class="text-xl font-bold">Listing terbaru</h2>
+					<p class="text-xs font-medium tracking-wide text-primary">Buku saya</p>
+					<h2 class="font-display text-xl font-semibold">Listing terbaru</h2>
 				</div>
 				<Button href="/dashboard/buku-baru" variant="outline" size="sm">Tambah baru</Button>
 			</div>
@@ -83,7 +83,7 @@
 							<img
 								src={book.cover}
 								alt={`Sampul ${book.title}`}
-								class="h-14 w-10 rounded-sm border object-cover"
+								class="h-14 w-10 rounded border object-cover"
 								loading="lazy"
 								decoding="async"
 							/>
@@ -96,7 +96,7 @@
 							</div>
 							<div class="flex shrink-0 flex-col items-end gap-1">
 								<a href={`/dashboard/buku/${book.id}/edit`} class="text-xs font-semibold text-primary hover:underline">Edit</a>
-								<Badge variant={book.listingType === 'JUAL' ? 'jual' : 'barter'} class="text-[10px] font-bold uppercase">
+								<Badge variant={book.listingType === 'JUAL' ? 'jual' : 'barter'} class="text-[10px] font-semibold">
 									{book.listingType === 'JUAL' ? 'Dijual' : 'Barter'}
 								</Badge>
 								<span class="text-xs font-semibold">{formatPrice(book.price)}</span>
@@ -108,8 +108,8 @@
 					<Button href="/koleksi" variant="link" size="sm">Lihat di katalog</Button>
 				</div>
 			{:else}
-				<div class="rounded-lg bg-muted/50 p-8 text-center">
-					<h3 class="font-semibold">Belum ada buku yang dipasang</h3>
+				<div class="rounded-xl bg-muted/50 p-8 text-center">
+					<h3 class="font-display font-semibold">Belum ada buku yang dipasang</h3>
 					<p class="mt-1 text-sm text-muted-foreground">Mulai dari satu buku yang sudah selesai kamu baca.</p>
 					<Button href="/dashboard/buku-baru" size="sm" class="mt-4">Pasang buku pertama</Button>
 				</div>
@@ -117,8 +117,8 @@
 		</Card>
 
 		<Card class="p-6">
-			<p class="text-xs font-bold uppercase tracking-widest text-primary">Aktivitas</p>
-			<h2 class="text-xl font-bold">Terbaru</h2>
+			<p class="text-xs font-medium tracking-wide text-primary">Aktivitas</p>
+			<h2 class="font-display text-xl font-semibold">Terbaru</h2>
 			<div class="mt-4 flex flex-col gap-3">
 				<a href="/dashboard/pesanku" class="rounded-lg bg-muted/50 p-4 hover:bg-muted">
 					<p class="text-sm font-semibold">Pesan</p>
