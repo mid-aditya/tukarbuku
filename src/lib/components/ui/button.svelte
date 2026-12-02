@@ -4,20 +4,20 @@
 	import { type VariantProps, tv } from 'tailwind-variants';
 
 	export const buttonVariants = tv({
-		base: 'inline-flex shrink-0 items-center justify-center gap-2 rounded-sm text-sm font-bold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer',
+		base: 'inline-flex shrink-0 items-center justify-center gap-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer',
 		variants: {
 			variant: {
-				default: 'bg-primary text-primary-foreground uppercase tracking-wide hover:brightness-95',
-				secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
-				outline: 'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground',
-				ghost: 'hover:bg-accent hover:text-accent-foreground',
+				default: 'bg-primary text-primary-foreground hover:brightness-95',
+				secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
+				outline: 'border border-border bg-card hover:bg-muted',
+				ghost: 'hover:bg-muted',
 				destructive: 'bg-destructive/10 text-destructive hover:bg-destructive/15',
 				link: 'text-primary underline-offset-4 hover:underline'
 			},
 			size: {
-				default: 'h-9 px-4 py-2',
-				sm: 'h-8 rounded-md px-3 text-xs',
-				lg: 'h-10 rounded-md px-6',
+				default: 'h-10 px-5 py-2',
+				sm: 'h-8 rounded-lg px-3 text-xs',
+				lg: 'h-11 px-6',
 				icon: 'size-9'
 			}
 		},
